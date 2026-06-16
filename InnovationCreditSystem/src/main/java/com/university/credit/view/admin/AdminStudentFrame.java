@@ -262,8 +262,9 @@ public class AdminStudentFrame extends JFrame {
                 return;
             }
 
-            if (currentStudent != null) {
-                boolean success = studentService.assignAdvisor(currentStudent.getUserId(), selectedTeacher.getUserId());
+            Student studentToAssign = currentStudent;
+            if (studentToAssign != null) {
+                boolean success = studentService.assignAdvisor(studentToAssign.getUserId(), selectedTeacher.getUserId());
                 if (success) {
                     JOptionPane.showMessageDialog(dialog, "分配成功！", "成功", JOptionPane.INFORMATION_MESSAGE);
                     dialog.dispose();
