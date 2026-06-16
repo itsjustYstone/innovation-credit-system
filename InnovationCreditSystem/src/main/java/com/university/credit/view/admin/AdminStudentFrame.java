@@ -250,6 +250,8 @@ public class AdminStudentFrame extends JFrame {
             }
         }
 
+        final Student studentToAssign = currentStudent;
+
         dialog.add(formPanel, BorderLayout.CENTER);
 
         JPanel buttonPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 10));
@@ -262,7 +264,6 @@ public class AdminStudentFrame extends JFrame {
                 return;
             }
 
-            Student studentToAssign = currentStudent;
             if (studentToAssign != null) {
                 boolean success = studentService.assignAdvisor(studentToAssign.getUserId(), selectedTeacher.getUserId());
                 if (success) {
